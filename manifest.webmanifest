@@ -1,0 +1,25 @@
+{
+  "name": "首尔跨年 4 天 3 晚旅行攻略 · 2026/2027",
+  "short_name": "首尔跨年攻略",
+  "description": "4 人首尔跨年 4 天 3 晚精简攻略：逐日路线地图、美食咖啡、酒吧之旅、行前入境、购物退税与江南医美。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#faf7f2",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
