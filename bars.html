@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="text-scale" content="scale" />
+  <title>酒吧之旅 · 弘大蹦迪 &amp; 延南清吧精选</title>
+  <meta name="description" content="首尔弘大 4 家实测蹦迪（BOXX、INCLE、Club Aura、Purple）与延南洞 2 家高赞清吧（poit、Try-Cycle）精简指南，含交互地图、点酒速查与小红书避坑。" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./assets/vendor/leaflet.css" />
+  <link rel="stylesheet" href="./assets/style.css?v=20" />
+  <link rel="expect" href="#hero" blocking="render" />
+  <script defer src="./assets/vendor/leaflet.js"></script>
+  <script defer src="./assets/app.js?v=14"></script>
+  <script defer src="./assets/maps.js?v=50"></script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>首尔跨年攻略 <span class="brand-text-sub" style="font-weight:400;color:var(--ink-muted);">· 2026/27</span></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-link" href="./index.html">总攻略</a>
+        <a class="nav-link" href="./food.html">美食咖啡</a>
+        <a class="nav-link" href="./tax-refund.html">购物 &amp; 退税</a>
+        <a class="nav-link" href="./bars.html" aria-current="page">酒吧之旅</a>
+        <a class="nav-link" href="./checklist.html">行前清单</a>
+        <a class="nav-link" href="./photo.html">出片机位</a>
+        <a class="nav-link" href="./beauty.html">医美</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <picture>
+          <source srcset="./assets/images/bars-hero.webp" type="image/webp" />
+          <img
+            src="./assets/images/bars-hero.jpg"
+            alt="首尔弘大蹦迪与延南洞鸡尾酒清吧冬夜插画"
+            width="1200"
+            height="675"
+            fetchpriority="high"
+          />
+        </picture>
+      </div>
+      <div class="hero-body">
+        <span class="eyebrow">DAY 2 NIGHT · HONGDAE CLUBS &amp; YEONNAM LOUNGES</span>
+        <h1>酒吧之旅</h1>
+        <p class="hero-lead">
+          只留真正高口碑的 6 家：弘大 4 家蹦迪 + 延南 2 家清吧，排在 Day 2（1/1 周五晚）。
+        </p>
+        <div class="meta-strip">
+          <span class="meta-pill">精选收录 <strong>4 家蹦迪 + 2 家清吧</strong></span>
+          <span class="meta-pill">行程时段 <strong>Day 2 · 1/1 周五 22:30+</strong></span>
+          <span class="meta-pill">必带物品 <strong>实体护照原件（照片无效）</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Jump -->
+    <div class="toc-bar">
+      <a class="toc-pill" href="#map-radar">01 地图与 6 店速查</a>
+      <a class="toc-pill" href="#venues">02 蹦迪 &amp; 清吧详解</a>
+      <a class="toc-pill" href="#tips">03 点酒速查与注意事项</a>
+      <a class="toc-pill" href="./index.html?day=2#stop-d2-bars">← 回 Day 2 行程</a>
+    </div>
+
+    <!-- Section 01: Interactive Map + 6-Venue Quick Radar -->
+    <section class="section" id="map-radar">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>交互地图与 6 店速查</h2>
+      </div>
+      <p class="section-sub">弘大南侧是 4 家蹦迪核心（散场往北步行 4-5 分钟回弘大主路即达 24 小时 3 日韩牛汤饭醒酒）；马路北侧延南洞是 2 家清吧，步行 6-8 分钟回民宿。</p>
+
+      <div class="d1-map-card" data-bars-leaflet style="margin-block-end:1.15rem;">
+        <div class="map-toolbar">
+          <div class="nye-map-legend" style="margin-block-end:0;" aria-label="弘大酒吧地图图例">
+            <span class="legend-item"><span class="legend-line" style="background:#9d435a;"></span>🎧 弘大蹦迪（①-④）</span>
+            <span class="legend-item"><span class="legend-line" style="background:#315675;"></span>🍸 延南清吧（⑤-⑥）</span>
+            <span class="legend-item"><span class="legend-line" style="background:#9c6416;"></span>🍲 醒酒宵夜（3 日韩牛汤饭 / 桥村）</span>
+          </div>
+          <span class="map-hint">点数字标看门票地址 · 点筛选缩放街区</span>
+        </div>
+
+        <div id="bars-leaflet-map" class="leaflet-canvas" role="region" aria-label="弘大 4 家蹦迪与延南 2 家清吧交互地图"></div>
+
+        <div class="map-pills" role="group" aria-label="筛选酒吧类型">
+          <button type="button" class="map-pill is-active" data-barfilter="all" aria-pressed="true">全部 6 家</button>
+          <button type="button" class="map-pill" data-barfilter="club" aria-pressed="false">🎧 弘大蹦迪（4 家）</button>
+          <button type="button" class="map-pill" data-barfilter="lounge" aria-pressed="false">🍸 延南清吧（2 家）</button>
+        </div>
+
+        <div class="map-inspector" aria-live="polite">
+          <div>
+            <div class="map-inspector-title" data-bars-title>① BOXX（Box Seoul / 박스 서울）· 弘大主街最嗨气氛王</div>
+            <p class="map-inspector-meta" data-bars-meta>잔다리로 16 B1｜每日 22:00-08:00｜K-pop/欧美/Hip-hop 穿插最易嗨，对面 20 米是 INCLE，回弘大顺路步行 4-5 分钟吃 3 日韩牛汤饭醒酒。</p>
+          </div>
+          <a class="map-inspector-cta" data-bars-cta href="#bar-boxx">查看详情 →</a>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="--label-2:'类型';--label-3:'门票 / 人均';--label-4:'营业时间';--label-5:'核心亮点';">
+        <table>
+          <thead>
+            <tr>
+              <th>门店</th>
+              <th>类型</th>
+              <th>门票 / 人均</th>
+              <th>营业时间</th>
+              <th>核心亮点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th><a href="#bar-boxx" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">① BOXX（Box Seoul）</a></th>
+              <td><span class="queue-pill is-high">🎧 蹦迪</span></td>
+              <td>早点进场/问清常免<br>（防看护照收 20,000₩）</td>
+              <td>每日 22:00-08:00</td>
+              <td><strong>实测气氛最炸首选</strong>：K-pop + 欧美 + Hip-hop 穿插，回弘大顺路步行 4-5 分钟喝 3 日韩牛汤饭；排队前先问 <code>Free enter?</code>。</td>
+            </tr>
+            <tr>
+              <th><a href="#bar-incle" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">② INCLE（홍대 인클）</a></th>
+              <td><span class="queue-pill is-high">🎧 蹦迪</span></td>
+              <td>早点进场或报免票名单常免<br>（酒 8,000₩+）</td>
+              <td>晚间 22:00-07:00+</td>
+              <td><strong>BOXX 对面 20 米串场首选</strong>：场地比 BOXX 大、男女比例均衡、有 K-pop，无缝换场。</td>
+            </tr>
+            <tr>
+              <th><a href="#bar-aura" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">③ Club Aura / Aura2</a></th>
+              <td><span class="queue-pill is-high">🎧 蹦迪</span></td>
+              <td>早点进场常免 / 10,000-20,000₩<br>（楼下 2,000₩ 存包）</td>
+              <td>周三-日 22:00-07:00+</td>
+              <td><strong>宽敞有座 K-pop / 电音场</strong>：蹦累歇脚 + 楼下投币存包柜（07:00 关，存包前先把护照拿出来）。</td>
+            </tr>
+            <tr>
+              <th><a href="#bar-purple" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">④ Purple（홍대 퍼플）</a></th>
+              <td><span class="queue-pill is-high">🎧 蹦迪</span></td>
+              <td>早点进场或报免票名单常免<br>（高峰 10,000₩+）</td>
+              <td>周三-日 22:00-07:00+</td>
+              <td><strong>高颜值紫色灯光社交场</strong>：流行 + Hip-hop 兼顾，拍照出片、社交氛围强。</td>
+            </tr>
+            <tr>
+              <th><a href="#bar-poit" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">⑤ poit（포잇）</a></th>
+              <td><span class="queue-pill is-low">🍸 清吧</span></td>
+              <td>免门票<br>（酒约 13,000-18,000₩）</td>
+              <td>每日 17:00 起<br>（去前核对当晚营业）</td>
+              <td><strong>2026 小红书延南清吧爆款</strong>：暖木吧台可点歌、英文友好，柚子蜂蜜牛奶酒 + 米其林背景主厨下酒菜。</td>
+            </tr>
+            <tr>
+              <th><a href="#bar-tricycle" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">⑥ Try-Cycle（트라이싸이클）</a></th>
+              <td><span class="queue-pill is-low">🍸 清吧</span></td>
+              <td>免门票<br>（酒约 16,000-22,000₩）</td>
+              <td>每日 18:00 起<br>（可 CatchTable 预约）</td>
+              <td><strong>东津市场旁创意故事特调吧</strong>：招牌水芹菜特调/梅雨季颜值风味双高，安静松弛适合 4 人聊天。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 02: Curated 6 Venues -->
+    <section class="section" id="venues">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>精选 6 店详解（蹦迪 4 家 · 清吧 2 家）</h2>
+      </div>
+
+      <div class="food-filter-bar" data-food-filters>
+        <div class="food-filter-pills" role="group" aria-label="筛选酒吧门店">
+          <button type="button" class="map-pill is-active" data-food-filter="all" aria-pressed="true">全部 6 家</button>
+          <button type="button" class="map-pill" data-food-filter="club" aria-pressed="false">🎧 弘大蹦迪（4 家）</button>
+          <button type="button" class="map-pill" data-food-filter="lounge" aria-pressed="false">🍸 延南清吧（2 家）</button>
+        </div>
+        <span class="food-filter-count" data-food-count>当前显示 6 / 6 家</span>
+      </div>
+
+      <div class="food-card-list">
+        <!-- 1. BOXX -->
+        <article class="food-card is-priority-queue" id="bar-boxx" data-food-tags="club">
+          <div class="food-card-top">
+            <div class="food-card-media">
+              <picture>
+                <source srcset="./assets/images/bar-boxx.webp" type="image/webp" />
+                <img src="./assets/images/bar-boxx.jpg" alt="弘大 BOXX 暗调嘻哈舞池与 DJ 台插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="food-day-badge">① 主街气氛王 · 22:00-08:00</span>
+            </div>
+            <div class="food-card-head">
+              <div>
+                <div class="food-head-badges">
+                  <span class="badge rose">① 小红书实测最好蹦首选</span>
+                  <span class="badge neutral">K-pop + 欧美 + Hip-hop</span>
+                  <span class="queue-pill is-high">🔥 00:00-02:30 高峰</span>
+                </div>
+                <div class="food-title-row" style="margin-block-start:0.35rem;">
+                  <h3>BOXX（Box Seoul）</h3>
+                  <span class="stop-kr" id="bkr-boxx">박스 서울</span>
+                </div>
+                <p class="food-summary-line">多篇 2026 弘大主街横评气氛第一名：歌单友好易跟蹦、人群颜值偏高；对面 20 米是 INCLE，散场回弘大顺路步行 4-5 分钟就是 24 小时 3 日韩牛汤饭。</p>
+              </div>
+              <div class="food-metrics">
+                <div class="food-metric"><span class="food-metric-k">门票 / 人均</span><span class="food-metric-v">早点进场或报免票名单常免（防看护照临时收 20,000₩）</span></div>
+                <div class="food-metric"><span class="food-metric-k">营业时间</span><span class="food-metric-v">每日 22:00-08:00（23:00 前进场最顺）</span></div>
+                <div class="food-metric"><span class="food-metric-k">位置坐标</span><span class="food-metric-v">마포구 잔다리로 16 태성빌딩 B1</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="food-card-body">
+            <div class="food-detail-grid">
+              <div class="food-box">
+                <div class="food-box-title">🍾 玩法要点</div>
+                <ul>
+                  <li><strong>23:00 前进场或提前报 NightFlow / 官方 IG 免票名单</strong>最稳；场内戴小红灯官方 staff 主动送的 <code>service</code> 是免费招待酒。</li>
+                  <li>凌晨 1-2 点后歌单易重复，蹦够直接去对面 20 米 <strong>INCLE</strong> 换场，或往弘大站方向步行 4-5 分钟进 24 小时 <strong>3 日韩牛汤饭</strong>喝热汤醒酒。</li>
+                </ul>
+              </div>
+              <div class="food-box is-queue">
+                <div class="food-box-title">⚠️ 2026 实测避坑</div>
+                <ul>
+                  <li><strong>排队前先问死 <code>Free enter?</code></strong>：有排半小时后看中国护照临时收 20,000₩ 仅门票的避雷案例，收费直接走。</li>
+                  <li><strong>严肃拒绝门口硬拉/揩油的门口拉客营销</strong>；场地挤、室内抽烟极多（出来烟味重），必带<strong>实体护照原件</strong>。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="food-card-foot">
+              <span>서울 마포구 잔다리로 16 B1 · 对面 20 米 INCLE · 回程 4-5 分钟 3 日韩牛汤饭</span>
+              <div class="stop-actions">
+                <button type="button" class="stop-copy-btn" data-focus-bar="bar-boxx">📍 地图看位置</button>
+                <button type="button" class="stop-copy-btn" command="--copy" commandfor="bkr-boxx">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                <a class="map-ext-btn" href="https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%EB%B0%95%EC%8A%A4" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. INCLE -->
+        <article class="food-card" id="bar-incle" data-food-tags="club">
+          <div class="food-card-top">
+            <div class="food-card-media">
+              <picture>
+                <source srcset="./assets/images/bar-incle.webp" type="image/webp" />
+                <img src="./assets/images/bar-incle.jpg" alt="弘大 INCLE 地下俱乐部热舞与灯光舞台插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="food-day-badge">② BOXX 对面 20 米 · 串场首选</span>
+            </div>
+            <div class="food-card-head">
+              <div>
+                <div class="food-head-badges">
+                  <span class="badge best">② 2026 主街高口碑大场</span>
+                  <span class="badge neutral">K-pop + Hip-hop · 男女均衡</span>
+                  <span class="queue-pill is-low">🟢 距 BOXX 步行 20 米</span>
+                </div>
+                <div class="food-title-row" style="margin-block-start:0.35rem;">
+                  <h3>INCLE（弘大 Ink / 인클）</h3>
+                  <span class="stop-kr" id="bkr-incle">홍대 인클</span>
+                </div>
+                <p class="food-summary-line">就在 BOXX 马路对面，场地比 BOXX 更宽敞、男女比例相对均衡且有 K-pop 热单；适合与 BOXX 零距离无缝换场。</p>
+              </div>
+              <div class="food-metrics">
+                <div class="food-metric"><span class="food-metric-k">门票 / 人均</span><span class="food-metric-v">早点进场或报免票名单常免（先问 <code>Free enter?</code>）</span></div>
+                <div class="food-metric"><span class="food-metric-k">营业时间</span><span class="food-metric-v">晚间 22:00-次日 07:00+（周末主力）</span></div>
+                <div class="food-metric"><span class="food-metric-k">位置坐标</span><span class="food-metric-v">마포구 잔다리로 11 B1</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-foot" style="border-block-start:none;padding-block-start:0;">
+              <span>서울 마포구 잔다리로 11 B1 · 厕所偏小，先问排队时长再排</span>
+              <div class="stop-actions">
+                <button type="button" class="stop-copy-btn" data-focus-bar="bar-incle">📍 地图看位置</button>
+                <button type="button" class="stop-copy-btn" command="--copy" commandfor="bkr-incle">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                <a class="map-ext-btn" href="https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%EC%9D%B8%ED%81%B4" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Club Aura / Aura2 -->
+        <article class="food-card" id="bar-aura" data-food-tags="club">
+          <div class="food-card-top">
+            <div class="food-card-media">
+              <picture>
+                <source srcset="./assets/images/bar-aura.webp" type="image/webp" />
+                <img src="./assets/images/bar-aura.jpg" alt="弘大 Club Aura 宽阔电音光束大舞台插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="food-day-badge">③ 宽敞 K-pop / 存包点</span>
+            </div>
+            <div class="food-card-head">
+              <div>
+                <div class="food-head-badges">
+                  <span class="badge neutral">③ K-pop Remix + 电音大场</span>
+                  <span class="queue-pill is-mid">🟡 楼下 2,000₩ 投币存包柜</span>
+                </div>
+                <div class="food-title-row" style="margin-block-start:0.35rem;">
+                  <h3>Club Aura / Aura2（弘大 Aura）</h3>
+                  <span class="stop-kr" id="bkr-aura">클럽 아우라</span>
+                </div>
+                <p class="food-summary-line">场地大、有座位不闷挤，爱听 K-pop 混音和电音很合适；蹦累了可来坐着歇脚，楼下投币存包柜和厕所相对干净。</p>
+              </div>
+              <div class="food-metrics">
+                <div class="food-metric"><span class="food-metric-k">门票 / 人均</span><span class="food-metric-v">23:00 前进场常免门票 / 高峰 10,000-20,000₩</span></div>
+                <div class="food-metric"><span class="food-metric-k">营业时间</span><span class="food-metric-v">周三-日 22:00-07:00+（存包柜 07:00 关）</span></div>
+                <div class="food-metric"><span class="food-metric-k">位置坐标</span><span class="food-metric-v">마포구 와우산로21길 37 B1</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="food-card-body">
+            <div class="food-detail-grid">
+              <div class="food-box">
+                <div class="food-box-title">🔐 存包神操作（省 7 万₩）</div>
+                <ul>
+                  <li>小厅入口再下半层楼梯有一排投币寄存柜：<strong>4×500₩ 硬币（2,000₩，现场有换币机）</strong>，比跨夜存地铁站被扣 70,000₩ 划算得多。</li>
+                  <li><strong>注意一次性锁</strong>：取出东西再关需重新投币，<strong>存包前务必先把护照原件掏出来随身带着！</strong></li>
+                </ul>
+              </div>
+              <div class="food-box is-queue">
+                <div class="food-box-title">⚠️ 2026 实测避坑</div>
+                <ul>
+                  <li>2026 实测点名 <strong>Aura2 前台有看中国护照临时加收 10,000₩ 且态度差</strong>的情况，排队前先问死 <code>Free enter?</code>，被双标直接换家。</li>
+                  <li>免费赠酒偏淡；着装审核略严，男生穿干净利落。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="food-card-foot">
+              <span>서울 마포구 와우산로21길 37 B1 · 存包前先把护照拿出来</span>
+              <div class="stop-actions">
+                <button type="button" class="stop-copy-btn" data-focus-bar="bar-aura">📍 地图看位置</button>
+                <button type="button" class="stop-copy-btn" command="--copy" commandfor="bkr-aura">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                <a class="map-ext-btn" href="https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%ED%81%B4%EB%9F%BD+%EC%95%84%EC%9A%B0%EB%9D%BC" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Purple -->
+        <article class="food-card" id="bar-purple" data-food-tags="club">
+          <div class="food-card-top">
+            <div class="food-card-media">
+              <picture>
+                <source srcset="./assets/images/bar-purple.webp" type="image/webp" />
+                <img src="./assets/images/bar-purple.jpg" alt="弘大 Purple 紫色迷幻灯光社交夜店插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="food-day-badge">④ 紫色社交场 · 周三-日</span>
+            </div>
+            <div class="food-card-head">
+              <div>
+                <div class="food-head-badges">
+                  <span class="badge rose">④ 高颜值紫色灯光</span>
+                  <span class="badge neutral">流行 + Hip-hop 社交场</span>
+                </div>
+                <div class="food-title-row" style="margin-block-start:0.35rem;">
+                  <h3>Purple（弘大 Purple）</h3>
+                  <span class="stop-kr" id="bkr-purple">홍대 퍼플</span>
+                </div>
+                <p class="food-summary-line">2026 仍有实测夸好嗨的紫色布光社交夜店，流行 + Hip-hop 兼顾、拍照出片，23:00-23:30 进场不用排长队。</p>
+              </div>
+              <div class="food-metrics">
+                <div class="food-metric"><span class="food-metric-k">门票 / 人均</span><span class="food-metric-v">早点进场或报免票名单常免（高峰 10,000₩+）</span></div>
+                <div class="food-metric"><span class="food-metric-k">营业时间</span><span class="food-metric-v">周三-日 22:00-07:00+</span></div>
+                <div class="food-metric"><span class="food-metric-k">位置坐标</span><span class="food-metric-v">마포구 와우산로17길 25</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-foot" style="border-block-start:none;padding-block-start:0;">
+              <span>서울 마포구 와우산로17길 25 · 陌生人搭讪多，只喝自己亲眼接手的酒</span>
+              <div class="stop-actions">
+                <button type="button" class="stop-copy-btn" data-focus-bar="bar-purple">📍 地图看位置</button>
+                <button type="button" class="stop-copy-btn" command="--copy" commandfor="bkr-purple">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                <a class="map-ext-btn" href="https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%ED%8D%BC%ED%94%8C" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. poit Yeonnam -->
+        <article class="food-card is-priority-queue" id="bar-poit" data-food-tags="lounge">
+          <div class="food-card-top">
+            <div class="food-card-media">
+              <picture>
+                <source srcset="./assets/images/bar-poit.webp" type="image/webp" />
+                <img src="./assets/images/bar-poit.jpg" alt="延南洞 poit 暖木鸡尾酒吧台与下酒菜插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="food-day-badge">⑤ 延南清吧首选 · 可点歌</span>
+            </div>
+            <div class="food-card-head">
+              <div>
+                <div class="food-head-badges">
+                  <span class="badge best">⑤ 2026 小红书 885+ 赞断层爆款</span>
+                  <span class="badge neutral">暖木吧台 · 米其林主厨下酒菜</span>
+                  <span class="queue-pill is-low">🟢 英文友好 · 步行回民宿</span>
+                </div>
+                <div class="food-title-row" style="margin-block-start:0.35rem;">
+                  <h3>poit（延南洞暖木清吧）</h3>
+                  <span class="stop-kr" id="bkr-poit">포잇 연남</span>
+                </div>
+                <p class="food-summary-line">延南洞 2026 口碑爆棚的暖调木质清吧：老板会英文、对中国游客极友好、歌单品味在线还能点歌；既有好喝微甜调酒又有高水准下酒菜。</p>
+              </div>
+              <div class="food-metrics">
+                <div class="food-metric"><span class="food-metric-k">人均预算</span><span class="food-metric-v">免门票 · 酒约 13,000-18,000₩（65-95 元）</span></div>
+                <div class="food-metric"><span class="food-metric-k">营业时间</span><span class="food-metric-v">每日 17:00 起（去前 Naver / IG 核对打烊时间）</span></div>
+                <div class="food-metric"><span class="food-metric-k">位置坐标</span><span class="food-metric-v">마포구 동교로46길 23</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="food-card-body">
+            <div class="food-detail-grid">
+              <div class="food-box">
+                <div class="food-box-title">🍸 点单与座位建议</div>
+                <ul>
+                  <li><strong>招牌必点</strong>：<strong>柚子蜂蜜牛奶酒</strong>（奶香绵密顺口，很适合女生）与店长按口味特调；下酒菜由米其林餐厅背景主厨操刀，意面/炸鱼薯条/塔可都很稳。</li>
+                  <li>吧台位氛围最佳且方便聊天点歌；4 人同坐建议早点到或先问位。</li>
+                </ul>
+              </div>
+              <div class="food-box">
+                <div class="food-box-title">✨ 动线衔接</div>
+                <ul>
+                  <li>藏在延南洞核心巷内，微醺完步行 <strong>5-8 分钟直接回民宿</strong>，零打车压力。</li>
+                  <li>相比一人饮社交吧更适合 4 人熟人聊天放松，不会有被强行拼桌的尴尬。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="food-card-foot">
+              <span>서울 마포구 동교로46길 23 · 延南民宿步行圈内</span>
+              <div class="stop-actions">
+                <button type="button" class="stop-copy-btn" data-focus-bar="bar-poit">📍 地图看位置</button>
+                <button type="button" class="stop-copy-btn" command="--copy" commandfor="bkr-poit">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%97%B0%EB%82%A8+%ED%8F%AC%EC%9E%87" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Try-Cycle Yeonnam -->
+        <article class="food-card" id="bar-tricycle" data-food-tags="lounge">
+          <div class="food-card-top">
+            <div class="food-card-media">
+              <picture>
+                <source srcset="./assets/images/bar-tricycle.webp" type="image/webp" />
+                <img src="./assets/images/bar-tricycle.jpg" alt="延南洞 Try-Cycle 创意故事鸡尾酒特调吧插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="food-day-badge">⑥ 创意特调 · 可预约</span>
+            </div>
+            <div class="food-card-head">
+              <div>
+                <div class="food-head-badges">
+                  <span class="badge best">⑥ 小红书 235 赞 + 韩媒双推</span>
+                  <span class="badge neutral">故事感创意鸡尾酒 · 东津市场旁</span>
+                </div>
+                <div class="food-title-row" style="margin-block-start:0.35rem;">
+                  <h3>Try-Cycle（延南创意特调吧）</h3>
+                  <span class="stop-kr" id="bkr-tricycle">트라이싸이클 연남</span>
+                </div>
+                <p class="food-summary-line">东津市场旁高颜值特调清吧，每杯酒都有独立小故事和有趣上桌仪式（甚至端迷你花洒），店员极有耐心，适合 4 人安静微醺拍照。</p>
+              </div>
+              <div class="food-metrics">
+                <div class="food-metric"><span class="food-metric-k">人均预算</span><span class="food-metric-v">免门票 · 特调约 16,000-22,000₩（80-115 元）</span></div>
+                <div class="food-metric"><span class="food-metric-k">营业时间</span><span class="food-metric-v">每日 18:00 起（支持 CatchTable 预约）</span></div>
+                <div class="food-metric"><span class="food-metric-k">位置坐标</span><span class="food-metric-v">마포구 동교로 278, 1층</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-foot" style="border-block-start:none;padding-block-start:0;">
+              <span>招牌推荐：水芹菜清爽特调 /「梅雨季」/「沙堡」/「弘大美术学院」· 步行回民宿</span>
+              <div class="stop-actions">
+                <button type="button" class="stop-copy-btn" data-focus-bar="bar-tricycle">📍 地图看位置</button>
+                <button type="button" class="stop-copy-btn" command="--copy" commandfor="bkr-tricycle">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%97%B0%EB%82%A8+%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%8B%B8%EC%9D%B4%ED%81%B4" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 03: Drinks, Korean Phrases & Survival Rules -->
+    <section class="section" id="tips">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>点酒速查、韩文句与注意事项</h2>
+      </div>
+
+      <div class="food-card" style="margin-block-end:1.1rem;">
+        <div class="food-card-body">
+          <div class="food-dishes-wrap">
+            <div class="food-block-label">🍸 好喝不易出错的 4 类酒单</div>
+            <div class="food-dish-list">
+              <div class="food-dish-chip">
+                <div>
+                  <span class="food-dish-name">低度果味微甜</span>
+                  <span class="food-dish-kr">Peach Crush (피치크러쉬) / Midori Sour (미도리샤워) / Mojito</span>
+                </div>
+                <span class="food-dish-price">10,000-16,000₩</span>
+              </div>
+              <div class="food-dish-chip">
+                <div>
+                  <span class="food-dish-name">经典鸡尾酒</span>
+                  <span class="food-dish-kr">Gin Tonic (진토닉) / Whiskey Sour / Long Island Iced Tea</span>
+                </div>
+                <span class="food-dish-price">11,000-18,000₩</span>
+              </div>
+              <div class="food-dish-chip">
+                <div>
+                  <span class="food-dish-name">高球酒（威士忌 + 苏打）</span>
+                  <span class="food-dish-kr">Jim Beam / Suntory / Earl Grey Highball (얼그레이 하이볼)</span>
+                </div>
+                <span class="food-dish-price">8,000-13,000₩</span>
+              </div>
+              <div class="food-dish-chip">
+                <div>
+                  <span class="food-dish-name">生啤 &amp; 无酒精</span>
+                  <span class="food-dish-kr">Terra / Kelly 生啤 (생맥주) · 无酒精 (논알콜 칵테일)</span>
+                </div>
+                <span class="food-dish-price">6,000-12,000₩</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phrase-grid-compact" style="margin-block-end:1.1rem;">
+        <div class="kr-order-bar" style="margin:0;">
+          <div class="kr-order-copy">
+            <div class="kr-order-label">让调酒师推荐微甜低度鸡尾酒</div>
+            <p class="kr-order-kr" id="bp-sweet">도수 낮고 달콤한 칵테일 추천해 주세요!</p>
+            <p class="kr-order-zh">请推荐一款度数低、偏甜好入口的鸡尾酒！</p>
+          </div>
+          <button type="button" class="stop-copy-btn" command="--copy" commandfor="bp-sweet">复制</button><span class="copy-toast" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="kr-order-bar" style="margin:0;">
+          <div class="kr-order-copy">
+            <div class="kr-order-label">无酒精特调</div>
+            <p class="kr-order-kr" id="bp-nonalk">논알콜 칵테일 가능한가요?</p>
+            <p class="kr-order-zh">请问可以做无酒精鸡尾酒吗？</p>
+          </div>
+          <button type="button" class="stop-copy-btn" command="--copy" commandfor="bp-nonalk">复制</button><span class="copy-toast" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="kr-order-bar" style="margin:0;">
+          <div class="kr-order-copy">
+            <div class="kr-order-label">进夜店问门票含酒 &amp; 存外套</div>
+            <p class="kr-order-kr" id="bp-entry">입장료에 프리드링크 포함인가요? 물품보관소 어디예요?</p>
+            <p class="kr-order-zh">门票含 1 杯免费酒吗？存包/存外套处在哪？</p>
+          </div>
+          <button type="button" class="stop-copy-btn" command="--copy" commandfor="bp-entry">复制</button><span class="copy-toast" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="kr-order-bar" style="margin:0;">
+          <div class="kr-order-copy">
+            <div class="kr-order-label">确认 4 人位 &amp; 招牌推荐（poit / Try-Cycle）</div>
+            <p class="kr-order-kr" id="bp-byof">4명 자리 있나요? 시그니처 칵테일 추천해 주세요!</p>
+            <p class="kr-order-zh">有 4 人座位吗？请推荐几款招牌鸡尾酒！</p>
+          </div>
+          <button type="button" class="stop-copy-btn" command="--copy" commandfor="bp-byof">复制</button><span class="copy-toast" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>🛡️ 6 条安全与避雷底线：</strong>
+        <ul style="margin-block:0.45rem 0 0;padding-inline-start:1.25rem;display:grid;gap:0.35rem;">
+          <li><strong>1. 护照与防双标：</strong>必带实体护照原件；排队前先问清 <code>Free enter?</code>，遇看护照临时乱加 10,000-20,000₩ 门票直接走。</li>
+          <li><strong>2. 绕开 3 家雷区店：</strong><strong>Awesome</strong>（男多女少体验差）、<strong>Red</strong>（硬收门票且地板黏）、<strong>Sinkhole</strong>（冷清）别去。</li>
+          <li><strong>3. 存包别放地铁站跨夜：</strong>地铁跨夜曾被扣 <strong>70,000₩</strong>；优先存 <strong>Aura2 楼下 2,000₩ 投币柜</strong>（07:00 关门，<strong>存包前先拿护照</strong>）；室内烟味重穿耐洗外套。</li>
+          <li><strong>4. 早入场 &amp; 防拉客：</strong>23:00 前常免门票；仅喝官方挂小红灯 staff 发的 <code>service</code> 或亲眼接手的酒，拒绝门口硬拽拉客营销（尤其 BOXX 门口）。</li>
+          <li><strong>5. 年龄与着装：</strong>部分弘大夜店可能卡 28-30 岁及男生着装（避拖鞋/运动短裤）；延南清吧无限制。</li>
+          <li><strong>6. 安排在 Day 2（1/1 周五晚）：</strong>1/2 晚因次日 10:30 江南医美别喝酒。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>首尔跨年 4 日游（2026.12.31 - 2027.01.03）</span>
+    <div class="footer-links">
+      <a href="./index.html">总攻略</a>
+      <a href="./food.html">美食咖啡</a>
+      <a href="./tax-refund.html">购物 &amp; 退税</a>
+      <a href="./checklist.html">行前清单</a>
+      <a href="./photo.html">出片机位</a>
+      <a href="./beauty.html">医美攻略</a>
+    </div>
+  </footer>
+</body>
+</html>
