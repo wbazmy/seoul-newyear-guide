@@ -1306,7 +1306,7 @@
         coords: THE_HYUNDAI,
         time: '①-② 10:30 - 12:55 · 现代百货逛吃',
         title: '现代百货 The Hyundai Seoul（더현대 서울）',
-        desc: '여의대로 108｜10:30 B1 盐面包/贝果/Camel Coffee -> 6 楼 领券俯拍 5 楼 中庭 -> B2（Matin Kim/Rockfish/ARKET/depound）-> 2 楼 Alo -> 3 楼 RL。',
+        desc: '여의대로 108｜10:30 B1 盐面包/贝果/Camel Coffee -> 6 楼 领券俯拍 5 楼 中庭 -> B2（LOW CLASSIC Lc/Matin Kim/Rockfish/ARKET/depound）-> 2 楼 Alo -> 3 楼 RL。',
         img: './assets/images/d3-hyundai-mall.webp',
         anchor: 'stop-d3-hyundai-mall',
         naver: 'https://map.naver.com/p/search/%EB%8D%94%ED%98%84%EB%8C%80+%EC%84%9C%EC%9A%B8',
