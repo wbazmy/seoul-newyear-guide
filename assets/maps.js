@@ -602,7 +602,6 @@
     const SEONGSU_STN = [37.54444, 127.05611];
     const LOTTE_DF_MD = [37.56480, 126.98180];
     const SHINSEGAE_MD = [37.56090, 126.98100];
-    const CHEONGGYECHEON = [37.56910, 126.97810];
     const KIM_MAKHOE_D2 = [37.54070, 126.94810];
 
     // Morning: Yeonnam taxi -> Thanks Oat Anguk -> Gyeongbokgung (East Gate in/out) -> Hoisik Anguk
@@ -642,10 +641,9 @@
     const ROUTE_D2_WALK_PM = [
       LOTTE_DF_MD,
       SHINSEGAE_MD,
-      CHEONGGYECHEON,
     ];
     const ROUTE_D2_HOME = [
-      CHEONGGYECHEON,
+      SHINSEGAE_MD,
       [37.5540, 126.9630],
       KIM_MAKHOE_D2,
       [37.5490, 126.9350],
@@ -733,27 +731,17 @@
         coords: SHINSEGAE_MD,
         time: '⑧c 19:35 顺拍 · 冬季 3D 巨幕',
         title: '明洞新世界百货本馆 3D 灯光秀',
-        desc: '逛完新世界免税直接下楼顺拍！站斜对面首尔中央邮局一侧拍全景，1 月每晚 17:00-24:00 每 3 分钟一轮。',
+        desc: '逛完新世界免税直接下楼顺拍！站斜对面首尔中央邮局一侧拍全景，1 月每晚 17:00-24:00 每 3 分钟一轮，门口直接打车去麻浦。',
         img: './assets/images/nye-myeongdong.webp',
-        anchor: 'stop-d2-lights',
+        anchor: 'stop-d2-dutyfree',
         naver: 'https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90+%EB%B3%B8%EC%A0%90',
       },
       {
-        id: 'd2-cheonggye', group: 'evening', label: '9', variant: 'amber',
-        coords: CHEONGGYECHEON,
-        time: '⑨ 19:40 - 20:05 · 可选顺看',
-        title: '清溪川首尔冬季灯笼节（청계천 빛초롱축제）',
-        desc: '新世界向北步行 10 分钟到清溪广场逛花灯（若脚累可跳过，直接从新世界打车去麻浦吃晚饭）。',
-        img: './assets/images/d2-winter-lights.webp',
-        anchor: 'stop-d2-lights',
-        naver: 'https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EC%B2%9C',
-      },
-      {
-        id: 'd2-kimmakhoe', group: 'evening', label: '10', variant: 'sage',
+        id: 'd2-kimmakhoe', group: 'evening', label: '9', variant: 'sage',
         coords: KIM_MAKHOE_D2,
-        time: '⑩ 20:05 - 22:00 · Day 2 晚饭',
+        time: '⑨ 19:50 - 21:50 · Day 2 晚饭',
         title: '金生鱼片 麻浦店（김막회 마포점）',
-        desc: '마포구 도화길 20-1｜明洞/清溪川打车 12-15 分钟，开至凌晨 04-05 点；熟成生鱼片/冬季肥𫚕鱼 + 直火辣鸡爪 + 海鲜拉面，1/1 出发前查 Naver「영업중」。',
+        desc: '마포구 도화길 20-1｜新世界门口打车 12-15 分钟，开至凌晨 04-05 点；熟成生鱼片/冬季肥𫚕鱼 + 直火辣鸡爪 + 海鲜拉面，1/1 出发前查 Naver「영업중」。',
         img: './assets/images/d3-kimmakhoe.webp',
         anchor: 'stop-d2-kimmakhoe',
         naver: 'https://map.naver.com/p/search/%EA%B9%80%EB%A7%89%ED%9A%8C+%EB%A7%88%ED%8F%AC%EC%A0%90',
