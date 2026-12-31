@@ -602,8 +602,8 @@
     const SEONGSU_STN = [37.54444, 127.05611];
     const LOTTE_DF_MD = [37.56480, 126.98180];
     const SHINSEGAE_MD = [37.56090, 126.98100];
-    const MANJOK_CITYHALL = [37.56328, 126.97626];
     const CHEONGGYECHEON = [37.56910, 126.97810];
+    const KIM_MAKHOE_D2 = [37.54070, 126.94810];
 
     // Morning: Yeonnam taxi -> Thanks Oat Anguk -> Gyeongbokgung (East Gate in/out) -> Hoisik Anguk
     const ROUTE_D2_TAXI_AM = [
@@ -642,16 +642,13 @@
     const ROUTE_D2_WALK_PM = [
       LOTTE_DF_MD,
       SHINSEGAE_MD,
-      MANJOK_CITYHALL,
       CHEONGGYECHEON,
     ];
     const ROUTE_D2_HOME = [
       CHEONGGYECHEON,
-      [37.56323, 126.97484], // City Hall
-      [37.55970, 126.96367], // Chungjeongno
-      [37.55734, 126.95614], // Ahyeon
-      [37.55673, 126.94589], // Ewha
-      [37.55513, 126.93689], // Sinchon
+      [37.5540, 126.9630],
+      KIM_MAKHOE_D2,
+      [37.5490, 126.9350],
       HONGIK,
       ORIGIN,
     ];
@@ -667,9 +664,9 @@
       {
         id: 'd2-origin', group: 'all', label: '宿', variant: 'ink',
         coords: ORIGIN,
-        time: '09:15 出发 · 21:30 返回',
+        time: '09:15 出发 · 22:05 返回换装',
         title: '延南洞民宿片区（弘大 3 号口）',
-        desc: '09:15 4 人打车 18 分钟直达安国 Thanks Oat 吃早饭；晚间从乙支路入口坐 2 号线 12 分钟直接回民宿。',
+        desc: '09:15 4 人打车 18 分钟直达安国 Thanks Oat 吃早饭；晚间在麻浦吃完金生鱼片坐机场铁路 1 站或打车 8 分钟回民宿放袋子换装。',
       },
       {
         id: 'd2-thanksoat', group: 'morning', label: '1', variant: 'terra',
@@ -742,24 +739,24 @@
         naver: 'https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90+%EB%B3%B8%EC%A0%90',
       },
       {
-        id: 'd2-manjok', group: 'evening', label: '9', variant: 'sage',
-        coords: MANJOK_CITYHALL,
-        time: '⑨ 19:45 - 20:50 · Day 2 晚饭',
-        title: '满足五香猪蹄 市厅总店（만족오향족발 시청본점）',
-        desc: '서소문로 134-7｜米其林必比登老店（21:00 停止点单），桌板保温 + 蒜醋白菜丝 + 免费热饺子汤，4 人点半半猪蹄大份。',
-        img: './assets/images/d2-manjok.webp',
-        anchor: 'stop-d2-manjok',
-        naver: 'https://map.naver.com/p/search/%EB%A7%8C%EC%A1%B1%EC%98%A4%ED%96%A5%EC%A1%B1%EB%B0%9C+%EC%8B%9C%EC%B2%AD%EC%A0%90',
-      },
-      {
-        id: 'd2-cheonggye', group: 'evening', label: '10', variant: 'amber',
+        id: 'd2-cheonggye', group: 'evening', label: '9', variant: 'amber',
         coords: CHEONGGYECHEON,
-        time: '⑩ 20:55 - 21:35 · 1 月冬季限定',
+        time: '⑨ 19:40 - 20:05 · 可选顺看',
         title: '清溪川首尔冬季灯笼节（청계천 빛초롱축제）',
-        desc: '吃完猪蹄向北步行 5 分钟就是清溪广场起点，饭后散步消食看花灯，随后从市厅站坐 2 号线 12 分钟直接回弘大。',
+        desc: '新世界向北步行 10 分钟到清溪广场逛花灯（若脚累可跳过，直接从新世界打车去麻浦吃晚饭）。',
         img: './assets/images/d2-winter-lights.webp',
         anchor: 'stop-d2-lights',
         naver: 'https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EC%B2%9C',
+      },
+      {
+        id: 'd2-kimmakhoe', group: 'evening', label: '10', variant: 'sage',
+        coords: KIM_MAKHOE_D2,
+        time: '⑩ 20:05 - 22:00 · Day 2 晚饭',
+        title: '金生鱼片 麻浦店（김막회 마포점）',
+        desc: '마포구 도화길 20-1｜明洞/清溪川打车 12-15 分钟，开至凌晨 04-05 点；熟成生鱼片/冬季肥𫚕鱼 + 直火辣鸡爪 + 海鲜拉面，1/1 出发前查 Naver「영업중」。',
+        img: './assets/images/d3-kimmakhoe.webp',
+        anchor: 'stop-d2-kimmakhoe',
+        naver: 'https://map.naver.com/p/search/%EA%B9%80%EB%A7%89%ED%9A%8C+%EB%A7%88%ED%8F%AC%EC%A0%90',
       },
     ];
 
@@ -777,7 +774,7 @@
     D2_CITY_STOPS.forEach((stop) => {
       const m = L.marker(stop.coords, {
         icon: makePinIcon(stop.label, stop.variant, false),
-        zIndexOffset: stop.id === 'd2-hoisik' || stop.id === 'd2-manjok' ? 200 : 0,
+        zIndexOffset: stop.id === 'd2-hoisik' || stop.id === 'd2-kimmakhoe' ? 200 : 0,
       })
         .addTo(map)
         .bindPopup(popupHtml(stop), { maxWidth: 265, className: 'lf-editorial-popup' });
@@ -1244,7 +1241,7 @@
     const MILESTONE_HN = [37.53793, 127.00268];
     const HANNAM_NORTH = [37.53708, 127.00125];
     const HANNAM_SOUTH = [37.53560, 126.99995];
-    const KIM_MAKHOE = [37.54070, 126.94810];
+    const MAJANG_NORTH_D3 = [37.57030, 127.04220];
     const SEOUL_OUTLET = [37.55462, 126.97069];
     const OY_HONGDAE = [37.55615, 126.92345];
 
@@ -1276,13 +1273,14 @@
       [37.5364, 127.0004],
       HANNAM_SOUTH,
     ];
-    // Evening line: Hannam -> Mapo Kim Makhoe -> (optional Seoul Stn Outlet) -> Hongdae OY -> Walk home
+    // Evening line: Hannam -> Taxi to Majang-dong North Gate -> Line 2 via Wangsimni -> Hongdae OY -> Walk home
     const ROUTE_D3_PM_TAXI = [
       HANNAM_SOUTH,
-      [37.5382, 126.9760],
-      KIM_MAKHOE,
-      SEOUL_OUTLET,
-      [37.5555, 126.9450],
+      [37.5480, 127.0220],
+      MAJANG_NORTH_D3,
+      [37.56113, 127.03547],
+      [37.56514, 127.00790],
+      [37.56323, 126.97484],
       OY_HONGDAE,
       ORIGIN,
     ];
@@ -1352,21 +1350,21 @@
         naver: 'https://map.naver.com/p/search/%EC%97%90%EC%9D%B4%EC%9D%B4%EC%97%90%EC%9D%B4%EC%9D%B4+%ED%95%9C%EB%82%A8',
       },
       {
-        id: 'd3-kimmakhoe', group: 'evening', label: '6', variant: 'rose',
-        coords: KIM_MAKHOE,
-        time: '⑥ 17:45 - 19:40 · Day 3 晚饭',
-        title: '金生鱼片 麻浦店（김막회 마포점）',
-        desc: '마포구 도화길 20-1｜汉江镇 6 号线零换乘至孔德站步行 4 分钟（约 25 分钟，避开堵车），17:45 错峰或预约；熟成生鱼片/冬季肥𫚕鱼 + 直火辣鸡爪 + 无酒精苏子叶嗨棒。',
-        img: './assets/images/d3-kimmakhoe.webp',
-        anchor: 'stop-d3-kimmakhoe',
-        naver: 'https://map.naver.com/p/search/%EA%B9%80%EB%A7%89%ED%9A%8C+%EB%A7%88%ED%8F%AC%EC%A0%90',
+        id: 'd3-majang', group: 'evening', label: '6', variant: 'rose',
+        coords: MAJANG_NORTH_D3,
+        time: '⑥ 17:50 - 19:45 · Day 3 晚饭',
+        title: '马场洞北门 1++ 韩牛 + 2 楼 Wine & 牛',
+        desc: '마장축산물시장 북문｜汉南洞打车 15-20 分钟直达，周六全开；北门石信/肉朋友/世华买 1++ 现切上 2 楼 와&우 炭烤，明早医美不喝酒。',
+        img: './assets/images/d1-majang-northgate.webp',
+        anchor: 'stop-d3-majang',
+        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EC%B6%95%EC%82%B0%EB%AC%BC%EC%8B%9C%EC%9E%A5+%EB%B6%81%EB%AC%B8',
       },
       {
         id: 'd3-seoul-outlet', group: 'evening', label: '🧥', variant: 'terra',
         coords: SEOUL_OUTLET,
-        time: '🧥 可选捡漏 · 19:40 - 20:40',
-        title: '首尔站乐天奥莱 4 楼北面（롯데아울렛 서울역점）',
-        desc: '한강대로 405｜孔德坐机场铁路 1 站（3 分钟）直达！4 楼北面白标/户外常年 6-8 折 + 折上折，商场内直接退税，隔壁乐天超市顺买伴手礼，坐 2 站回弘大。',
+        time: '🧥 可选捡漏 · 19:50 - 20:50',
+        title: '首尔站乐天奥莱（4F 北面 / 2F 阿迪）',
+        desc: '한강대로 405｜吃完韩牛若时间充裕可打车 20 分钟顺逛，4F 北面与 2F 阿迪工厂店折扣好、商场内退税，隔壁乐天超市顺买伴手礼，坐 2 站回弘大。',
         img: './assets/images/d2-musinsa-eql.webp',
         anchor: 'stop-d3-seoul-outlet',
         naver: 'https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%95%84%EC%9A%B8%EB%A0%9B+%EC%84%9C%EC%9A%B8%EC%97%AD%EC%A0%90',
@@ -1397,7 +1395,7 @@
     D3_STOPS.forEach((stop) => {
       const m = L.marker(stop.coords, {
         icon: makePinIcon(stop.label, stop.variant, false),
-        zIndexOffset: stop.id === 'd3-kimmakhoe' || stop.id === 'd3-neungdong' ? 200 : 0,
+        zIndexOffset: stop.id === 'd3-majang' || stop.id === 'd3-neungdong' ? 200 : 0,
       })
         .addTo(map)
         .bindPopup(popupHtml(stop), { maxWidth: 265, className: 'lf-editorial-popup' });
@@ -1405,7 +1403,7 @@
       d3MarkerById.set(stop.id, { marker: m, stop });
     });
 
-    const fullD3Bounds = L.latLngBounds([ORIGIN, NEUNGDONG_YD, MILESTONE_HN, HANNAM_NORTH, HANNAM_SOUTH, SEOUL_OUTLET]);
+    const fullD3Bounds = L.latLngBounds([ORIGIN, NEUNGDONG_YD, MILESTONE_HN, HANNAM_NORTH, HANNAM_SOUTH, MAJANG_NORTH_D3, SEOUL_OUTLET]);
     map.fitBounds(fullD3Bounds, { padding: [26, 26] });
 
     const d3Pills = Array.from(d3CityContainer.querySelectorAll('.map-pill[data-d3filter]'));

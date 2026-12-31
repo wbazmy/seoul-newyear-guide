@@ -15,7 +15,7 @@
   <link rel="expect" href="#hero" blocking="render" />
   <script defer src="./assets/vendor/leaflet.js"></script>
   <script defer src="./assets/app.js?v=15"></script>
-  <script defer src="./assets/maps.js?v=51"></script>
+  <script defer src="./assets/maps.js?v=52"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -222,7 +222,7 @@
             <span class="day-tab-kicker">DAY 2 · 01/01 周五 元旦</span>
           </span>
           <span class="day-tab-title">景福宫 &amp; 圣水 + 明洞免税酒吧夜</span>
-          <span class="day-tab-sub">Thanks Oat -> 景福宫与一只鸡 -> 圣水逛买 -> 明洞免税 -> 五香猪蹄 -> 酒吧夜</span>
+          <span class="day-tab-sub">Thanks Oat -> 景福宫与一只鸡 -> 圣水逛买 -> 明洞免税 -> 麻浦金生鱼片 -> 酒吧夜</span>
         </button>
 
         <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="3">
@@ -230,7 +230,7 @@
             <span class="day-tab-kicker">DAY 3 · 01/02 周六</span>
           </span>
           <span class="day-tab-title">汝矣岛现代百货 &amp; 汉南洞下坡逛</span>
-          <span class="day-tab-sub">现代百货 &amp; 水芹菜午饭 -> 汉南洞下坡逛 -> 麻浦金生鱼片晚饭 -> 弘大 OY</span>
+          <span class="day-tab-sub">现代百货 &amp; 水芹菜午饭 -> 汉南洞下坡逛 -> 马场洞韩牛晚饭 -> 弘大 OY</span>
         </button>
 
         <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="4">
@@ -1188,26 +1188,26 @@
             <div class="nye-map-legend" style="margin-block-end:0;" aria-label="Day 2 全天路线图例">
               <span class="legend-item"><span class="legend-line" style="background:#c46246;"></span>上午步行环线（安国 -> 景福宫 -> 호이식 一只鸡）</span>
               <span class="legend-item"><span class="legend-line" style="background:#9c6416;border-bottom:2px dashed #9c6416;height:0;"></span>午后安国 3 号线转 2 号线去圣水（30-35 分钟）</span>
-              <span class="legend-item"><span class="legend-line" style="background:#2d8a56;"></span>晚间 2 号线（圣水 -> 明洞/市厅 -> 弘大）</span>
-              <span class="legend-item"><span class="legend-line" style="background:#9d435a;"></span>明洞 3D 灯光秀 -> 五香猪蹄 -> 清溪川灯会</span>
+              <span class="legend-item"><span class="legend-line" style="background:#2d8a56;"></span>晚间 2 号线（圣水 -> 明洞）&amp; 打车赴麻浦金生鱼片 -> 弘大</span>
+              <span class="legend-item"><span class="legend-line" style="background:#9d435a;"></span>明洞免税 -> 新世界 3D 灯光秀 -> 清溪川灯会（可选）</span>
             </div>
           </div>
 
           <div class="nye-map-stage">
-            <div id="d2-city-leaflet-map" class="leaflet-canvas" role="region" aria-label="Day 2 安国景福宫、圣水洞与乙支路冬季灯会全城路线图"></div>
+            <div id="d2-city-leaflet-map" class="leaflet-canvas" role="region" aria-label="Day 2 安国景福宫、圣水洞、明洞免税与麻浦金生鱼片全城路线图"></div>
           </div>
 
           <div class="map-pill-bar" role="group" aria-label="按时段缩放聚焦 Day 2 路线">
             <button type="button" class="map-pill is-active" data-d2filter="all" aria-pressed="true">🗺️ Day 2 全城大闭环</button>
             <button type="button" class="map-pill" data-d2filter="morning" aria-pressed="false">🌅 上午：安国 -> 景福宫 -> 호이식（①-③）</button>
             <button type="button" class="map-pill" data-d2filter="seongsu" aria-pressed="false">🛍️ 下午：圣水练武场路（④-⑦）</button>
-            <button type="button" class="map-pill" data-d2filter="evening" aria-pressed="false">✨ 晚间：明洞免税、五香猪蹄 &amp; 灯会（⑧-⑩）</button>
+            <button type="button" class="map-pill" data-d2filter="evening" aria-pressed="false">🐟 晚间：明洞免税、灯会 &amp; 金生鱼片（⑧-⑩）</button>
           </div>
 
           <div class="map-inspector" aria-live="polite">
             <div class="map-inspector-info">
-              <div class="map-inspector-title" data-d2city-title>①-③ 安国与景福宫（东进东出）-> ④-⑦ 圣水练武场路 -> ⑧-⑩ 明洞免税、五香猪蹄与灯会</div>
-              <p class="map-inspector-meta" data-d2city-meta>避开 1/1 元旦闭店的百货与安国长队，圣水精简为 4 站早点回明洞逛免税，19:45 稳稳吃上满足五香猪蹄再看清溪川灯会。</p>
+              <div class="map-inspector-title" data-d2city-title>①-③ 安国与景福宫（东进东出）-> ④-⑦ 圣水练武场路 -> ⑧-⑩ 明洞免税、灯会与麻浦金生鱼片</div>
+              <p class="map-inspector-meta" data-d2city-meta>避开 1/1 元旦闭店的百货与安国长队，圣水精简为 4 站早点回明洞逛免税（走免税专用直梯），晚饭打车去麻浦吃金生鱼片小酌，回延南无缝接周五夜生活。</p>
             </div>
             <a class="map-inspector-cta" href="#stop-d2-thanksoat" data-d2city-cta>跳到第 ① 站 ↓</a>
           </div>
@@ -1541,9 +1541,9 @@
 
         </div>
 
-        <!-- DAY 2 PHASE 3: LINE 2 TO MYEONGDONG DUTY FREE -> MANJOK JOKBAL -> LIGHTS -> HOME -->
+        <!-- DAY 2 PHASE 3: LINE 2 TO MYEONGDONG DUTY FREE -> LIGHTS -> MAPO KIM MAKHOE DINNER -> HOME -->
         <div class="phase-heading">
-          <span class="phase-pill is-sage">✨ 阶段三 · 17:20 - 21:40｜明洞免税 &amp; 3D 灯光秀 -> 满足五香猪蹄晚饭 -> 清溪川灯会 -> 2 号线回延南</span>
+          <span class="phase-pill is-sage">🐟 阶段三 · 17:20 - 22:00｜明洞免税 &amp; 灯光秀 -> 清溪川（可选）-> 麻浦金生鱼片晚饭 -> 回延南</span>
           <span class="phase-line" aria-hidden="true"></span>
         </div>
 
@@ -1585,69 +1585,72 @@
             </div>
           </article>
 
-          <!-- D2 Stop 9: Manjok Ohyang Jokbal City Hall -->
-          <article class="stop-card is-highlight" id="stop-d2-manjok">
-            <div class="stop-media">
-              <picture>
-                <source srcset="./assets/images/d2-manjok.webp" type="image/webp" />
-                <img src="./assets/images/d2-manjok.jpg" alt="首尔市厅满足五香猪蹄半半拼盘、保温桌板与热年糕饺子汤插画" width="800" height="450" loading="lazy" />
-              </picture>
-              <span class="stop-num-badge is-lunch">⑨ 19:45 - 20:50 · 晚饭</span>
-            </div>
-            <div class="stop-body">
-              <div>
-                <div class="stop-top-meta">
-                  <span class="stop-transfer">🚶 新世界西向步行 10 分钟（或打车 3 分钟）直达市厅站 8 号口旁</span>
-                  <span class="badge best">米其林必比登 · 21:00 停止点单</span>
-                </div>
-                <div class="stop-title-row" style="margin-block-start:0.35rem;">
-                  <h3>晚饭：满足五香猪蹄 市厅总店</h3>
-                  <span class="stop-kr" id="kr-d2-manjok">만족오향족발 시청본점</span>
-                </div>
-                <p class="stop-desc">桌板自带保温，<strong>4 人点半半猪蹄大份（五香 + 辣味，约 50,000₩）</strong>，免费送热年糕饺子汤。12/31 晚核 1/1 营业，若休改去步行 10 分钟的陵洞水芹菜乙支路店。</p>
-              </div>
-              <div class="stop-foot">
-                <span>营业 12:00-22:00（最后点单 21:00）· 서소문로 134-7 · <a href="./food.html#food-manjok" style="color:var(--terracotta);font-weight:700;">看点单详情 →</a></span>
-                <div class="stop-actions">
-                  <button type="button" class="stop-copy-btn" data-focus-d2="d2-manjok">📍 地图看位置</button>
-                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-manjok">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
-                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EB%A7%8C%EC%A1%B1%EC%98%A4%ED%96%A5%EC%A1%B1%EB%B0%9C+%EC%8B%9C%EC%B2%AD%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- D2 Stop 10: Shinsegae 3D Light Show + Cheonggyecheon Lantern Festival -->
+          <!-- D2 Stop 9: Shinsegae 3D Light Show + Optional Cheonggyecheon Lantern Festival -->
           <article class="stop-card" id="stop-d2-lights">
             <div class="stop-media">
               <picture>
                 <source srcset="./assets/images/d2-winter-lights.webp" type="image/webp" />
                 <img src="./assets/images/d2-winter-lights.jpg" alt="首尔清溪川冬季灯笼节花灯与明洞百货金色灯光秀夜景插画" width="800" height="450" loading="lazy" />
               </picture>
-              <span class="stop-num-badge">⑩ 20:55 - 21:35</span>
+              <span class="stop-num-badge">⑨ 19:35 - 20:05 · 可选顺看</span>
             </div>
             <div class="stop-body">
               <div>
                 <div class="stop-top-meta">
-                  <span class="stop-transfer">🚶 饭后向北步行 5 分钟消食赏清溪川花灯 -> 市厅站 2 号线 12 分钟直接回弘大</span>
+                  <span class="stop-transfer">🚶 逛完免税下楼拍 3D 巨幕（清溪川向北走 10 分钟可选；脚累直接打车去麻浦）</span>
                   <span class="badge rose">1 月冬季限定 · 免费</span>
                 </div>
                 <div class="stop-title-row" style="margin-block-start:0.35rem;">
-                  <h3>清溪川冬季灯笼节（+ 饭前新世界 3D 灯光秀）</h3>
-                  <span class="stop-kr" id="kr-d2-shinsegae">청계천 빛초롱축제 / 신세계백화점 본점</span>
+                  <h3>新世界 3D 灯光秀 &amp; 清溪川灯笼节（可选）</h3>
+                  <span class="stop-kr" id="kr-d2-shinsegae">신세계백화점 본점 / 청계천 빛초롱축제</span>
                 </div>
                 <ul class="stop-tips">
-                  <li><strong>饭前 19:35 顺拍新世界 3D 巨幕（17:00-24:00）：</strong>逛完免税下楼站斜对面<strong>首尔中央邮局一侧</strong>拍全景，每 3 分钟一轮。</li>
-                  <li><strong>饭后 20:55-21:35 清溪川花灯（18:00-22:00）：</strong>满足五香猪蹄向北走 5 分钟就是清溪广场起点，散步消食后直接进市厅站坐 2 号线回延南。</li>
+                  <li><strong>19:35 新世界 3D 巨幕（17:00-24:00）：</strong>逛完免税下楼站斜对面<strong>首尔中央邮局一侧</strong>拍全景，每 3 分钟一轮（1/1 百货低层休馆，乘免税专用直梯上下）。</li>
+                  <li><strong>19:40-20:05 清溪川花灯（可选）：</strong>如果精力充足，向北步行 10 分钟逛一圈清溪广场起点花灯；若饿了或走累了直接跳过，在新世界门口打车去麻浦吃晚饭。</li>
                 </ul>
               </div>
               <div class="stop-foot">
-                <span>1 月全月每晚亮灯 · 吃完猪蹄散步消食刚刚好</span>
+                <span>1 月全月每晚亮灯 · 灵活取舍不赶点</span>
                 <div class="stop-actions">
                   <button type="button" class="stop-copy-btn" data-focus-d2="d2-shinsegae">📍 看新世界 3D</button>
                   <button type="button" class="stop-copy-btn" data-focus-d2="d2-cheonggye">📍 看清溪川</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-shinsegae">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
                   <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EC%B2%9C" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- D2 Stop 10: Kim Makhoe Mapo -->
+          <article class="stop-card is-highlight" id="stop-d2-kimmakhoe">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d3-kimmakhoe.webp" type="image/webp" />
+                <img src="./assets/images/d3-kimmakhoe.jpg" alt="麻浦金生鱼片熟成生鱼片与冬季大鰤鱼一整桌、直火辣鸡爪、海鲜拉面和苏子叶特饮插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge is-lunch">⑩ 20:05 - 22:00 · 晚饭</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚕 明洞/清溪川 4 人打车 12-15 分钟直达麻浦（吃完孔德站机场铁路 1 站/打车 8 分钟回延南）</span>
+                  <span class="badge best">开至凌晨 04-05 点 · 周五夜可小酌</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>晚饭：金生鱼片 麻浦店</h3>
+                  <span class="stop-kr" id="kr-d2-kimmakhoe">김막회 마포점</span>
+                </div>
+                <ul class="stop-tips">
+                  <li><strong>4 人点法：</strong><strong>苏子叶熟成生鱼片大份 / 冬季肥𫚕鱼一整桌</strong>（附炸鲽鱼与白泡菜）+ <strong>直火无骨辣鸡爪</strong> + <strong>海鲜拉面</strong>；周五晚正好配烧酒或<strong>苏子叶嗨棒</strong>微醺预热（<a href="./food.html#food-kimmakhoe" style="color:var(--terracotta);font-weight:700;">看点单详情 →</a>）。</li>
+                  <li><strong>1/1 元旦核验与兜底：</strong>出发前 10 分钟先看 Naver Map 是否显示绿色「영업중」；若偶遇元旦临休，顺路打车 8 分钟回弘大延南吃 <strong>바다회사랑（大海爱鱼）</strong> 冬季大鰤鱼。</li>
+                </ul>
+              </div>
+              <div class="stop-foot">
+                <span>营业 17:00-04:00/05:00 · 마포구 도화길 20-1, 1층 · 有中文菜单</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-d2="d2-kimmakhoe">📍 地图看位置</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-kimmakhoe">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EA%B9%80%EB%A7%89%ED%9A%8C+%EB%A7%88%ED%8F%AC%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>
               </div>
             </div>
@@ -1672,7 +1675,7 @@
             <div class="stop-body">
               <div>
                 <div class="stop-top-meta">
-                  <span class="stop-transfer">🚇 22:10 回延南民宿放袋子换装 · 必带实体护照原件</span>
+                  <span class="stop-transfer">🚇 孔德机场铁路 1 站 / 打车 8 分钟回延南民宿放袋子换装 · 必带实体护照原件</span>
                   <span class="badge rose">周五黄金夜 · 蹦迪 / 清吧二选一</span>
                 </div>
                 <div class="stop-title-row" style="margin-block-start:0.35rem;">
@@ -1715,25 +1718,25 @@
             <div class="nye-map-legend" style="margin-block-end:0;" aria-label="Day 3 全天路线图例">
               <span class="legend-item"><span class="legend-line" style="background:#315675;border-bottom:2px dashed #315675;height:0;"></span>早间地铁去汝矣岛 &amp; 午后打车去汉南洞坡顶</span>
               <span class="legend-item"><span class="legend-line" style="background:#c46246;"></span>汝矣岛 &amp; 汉南洞北→南下坡步行</span>
-              <span class="legend-item"><span class="legend-line" style="background:#9d435a;border-bottom:2px dashed #9d435a;height:0;"></span>晚间 6 号线去麻浦金生鱼片 -> 机场铁路 1 站回弘大 Olive Young</span>
+              <span class="legend-item"><span class="legend-line" style="background:#9d435a;border-bottom:2px dashed #9d435a;height:0;"></span>晚间汉南打车赴马场洞吃韩牛 -> 2 号线回弘大 Olive Young</span>
             </div>
           </div>
 
           <div class="nye-map-stage">
-            <div id="d3-city-leaflet-map" class="leaflet-canvas" role="region" aria-label="Day 3 汝矣岛现代百货、汉南洞、麻浦与延南全城路线图"></div>
+            <div id="d3-city-leaflet-map" class="leaflet-canvas" role="region" aria-label="Day 3 汝矣岛现代百货、汉南洞、马场洞与延南全城路线图"></div>
           </div>
 
           <div class="map-pill-bar" role="group" aria-label="按时段缩放聚焦 Day 3 路线">
             <button type="button" class="map-pill is-active" data-d3filter="all" aria-pressed="true">🗺️ Day 3 全城闭环</button>
             <button type="button" class="map-pill" data-d3filter="morning" aria-pressed="false">🏬 上午：现代百货 &amp; 水芹菜（①-③）</button>
             <button type="button" class="map-pill" data-d3filter="hannam" aria-pressed="false">🛍️ 下午：汉南洞下坡逛（④-⑤）</button>
-            <button type="button" class="map-pill" data-d3filter="evening" aria-pressed="false">🐟 晚间：金生鱼片 / 奥莱北面 / Olive Young（⑥-⑦）</button>
+            <button type="button" class="map-pill" data-d3filter="evening" aria-pressed="false">🥩 晚间：马场洞韩牛 / 奥莱 / Olive Young（⑥-⑦）</button>
           </div>
 
           <div class="map-inspector" aria-live="polite">
             <div class="map-inspector-info">
-              <div class="map-inspector-title" data-d3city-title>①-③ 现代百货 &amp; 水芹菜免排午饭 -> ④-⑤ 汉南洞下坡逛 -> ⑥-⑦ 麻浦金生鱼片 &amp; Olive Young 囤货</div>
-              <p class="map-inspector-meta" data-d3city-meta>先在免税 App 绑定 1/3 20:45 KE893 查实时截单，周六逛现代百货与汉南洞不折返，晚间回延南前在弘大 Town Olive Young 一次扫齐并顺手比价免税 App，不喝酒早休。</p>
+              <div class="map-inspector-title" data-d3city-title>①-③ 现代百货 &amp; 水芹菜免排午饭 -> ④-⑤ 汉南洞下坡逛 -> ⑥-⑦ 马场洞韩牛 &amp; Olive Young 囤货</div>
+              <p class="map-inspector-meta" data-d3city-meta>先在免税 App 绑定 1/3 20:45 KE893 查实时截单，周六逛现代百货与汉南洞不折返，17:30 打车直奔马场洞吃 1++ 韩牛，回弘大扫齐 Olive Young 不喝酒早休。</p>
             </div>
             <a class="map-inspector-cta" href="#stop-d3-hyundai-b1" data-d3city-cta>跳到第 ① 站 ↓</a>
           </div>
@@ -1967,7 +1970,7 @@
                 </ul>
               </div>
               <div class="stop-foot">
-                <span>17:25 准时收尾，步行 5 分钟去汉江镇站坐 6 号线</span>
+                <span>17:25 准时收尾，路口 4 人打车赴马场洞北门</span>
                 <div class="stop-actions">
                   <button type="button" class="stop-copy-btn" data-focus-d3="d3-hannam-south">📍 地图看位置</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d3-rr">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
@@ -1977,77 +1980,77 @@
             </div>
           </article>
 
-          <!-- Transfer Milestone: Line 6 Subway to Mapo Kim Makhoe -->
+          <!-- Transfer Milestone: Taxi to Majang-dong North Gate -->
           <div class="milestone-card">
             <span class="milestone-time">17:25 - 17:50</span>
-            <p class="milestone-text"><strong>🚇 汉南洞 6 号线零换乘赴麻浦：</strong>步行 5 分钟到<strong>汉江镇站</strong>，6 号线 5 站（13 分钟）直达<strong>孔德站</strong>（8/9 号口步行 4 分钟，全程约 25 分钟避晚高峰堵车；袋子多再拼车）。</p>
+            <p class="milestone-text"><strong>🚕 汉南洞直接打车赴马场洞北门：</strong>4 人拼车直达 <strong>마장축산물시장 북문</strong>（约 15-20 分钟，周六全市场肉铺 100% 正常开，18:00 前买完肉上 2 楼不排队）。</p>
           </div>
         </div>
 
-        <!-- DAY 3 PHASE 3: MAPO KIM MAKHOE DINNER -> SEOUL STN OUTLET TNF -> HONGDAE OY -> EARLY REST -->
+        <!-- DAY 3 PHASE 3: MAJANG-DONG HANWOO DINNER -> OPTIONAL SEOUL STN OUTLET -> HONGDAE OY -> EARLY REST -->
         <div class="phase-heading">
-          <span class="phase-pill is-sage">🐟 阶段三 · 17:45 - 21:25｜麻浦金生鱼片晚饭 -> 首尔站奥莱 4 楼北面（可选）-> 弘大 Olive Young 早休</span>
+          <span class="phase-pill is-sage">🥩 阶段三 · 17:50 - 21:30｜马场洞 1++ 韩牛晚饭 -> 首尔站奥莱（可选）-> 弘大 Olive Young 早休</span>
           <span class="phase-line" aria-hidden="true"></span>
         </div>
 
         <div class="stop-list">
-          <!-- D3 Stop 6: Kim Makhoe Mapo -->
-          <article class="stop-card is-highlight" id="stop-d3-kimmakhoe">
+          <!-- D3 Stop 6: Majang-dong Hanwoo + 2F Wine & Woo -->
+          <article class="stop-card is-highlight" id="stop-d3-majang">
             <div class="stop-media">
               <picture>
-                <source srcset="./assets/images/d3-kimmakhoe.webp" type="image/webp" />
-                <img src="./assets/images/d3-kimmakhoe.jpg" alt="麻浦金生鱼片熟成生鱼片与冬季大鰤鱼一整桌、直火辣鸡爪、海鲜拉面和苏子叶特饮插画" width="800" height="450" loading="lazy" />
+                <source srcset="./assets/images/d1-majang-northgate.webp" type="image/webp" />
+                <img src="./assets/images/d1-majang-northgate.jpg" alt="马场畜产品市场北门 1++ 韩牛肉铺与 2 楼炭烤插画" width="800" height="450" loading="lazy" />
               </picture>
-              <span class="stop-num-badge is-lunch">⑥ 17:45 - 19:40 · 晚饭</span>
+              <span class="stop-num-badge is-lunch">⑥ 17:50 - 19:45 · 晚饭</span>
             </div>
             <div class="stop-body">
               <div>
                 <div class="stop-top-meta">
-                  <span class="stop-transfer">🚇 汉江镇站 6 号线零换乘至孔德站步行 4 分钟（全程约 25 分钟，避开周六晚高峰堵车）</span>
-                  <span class="badge rose">Naver 4.5+ 蓝丝带 · 有中文菜单</span>
+                  <span class="stop-transfer">🚕 汉南洞 4 人打车 15-20 分钟直达北门 · 吃完往十里坐 2 号线直回弘大</span>
+                  <span class="badge rose">1/2 周六全开 · 1 楼买肉 + 2 楼炭烤</span>
                 </div>
                 <div class="stop-title-row" style="margin-block-start:0.35rem;">
-                  <h3>晚饭：金生鱼片 麻浦店</h3>
-                  <span class="stop-kr" id="kr-d3-kimmakhoe">김막회 마포점</span>
+                  <h3>晚饭：马场洞北门 1++ 韩牛 + 2 楼 Wine &amp; 牛</h3>
+                  <span class="stop-kr" id="kr-d3-majang">마장축산물시장 북문 / 와&amp;우</span>
                 </div>
                 <ul class="stop-tips">
-                  <li><strong>周六避峰：</strong>17:30-17:45 早到或提前 Naver 预约，避开 18:30 后排长队。</li>
-                  <li><strong>4 人点法：</strong><strong>苏子叶熟成生鱼片大份 / 冬季肥𫚕鱼一整桌</strong>（附炸鲽鱼与白泡菜）+ <strong>直火无骨辣鸡爪</strong> + <strong>海鲜拉面</strong>；明早做医美不喝酒，点<strong>无酒精苏子叶嗨棒</strong>（<a href="./food.html#food-kimmakhoe" style="color:var(--terracotta);font-weight:700;">看点单详情 →</a>）。</li>
+                  <li><strong>认准北门高分肉铺：</strong>首选 <strong>石信韩牛（석신한우）</strong>、<strong>肉朋友（고기친구）</strong> 或 <strong>世华韩牛（세화한우）</strong>，4 人现切 900g-1.2kg（西冷/肋眼/里脊/板腱），付款前盯紧标签 <code>1++</code> 与 12 位个体识别号，直接上现代商街 2 楼 <strong>와&amp;우</strong> 炭烤（席位费 8,000₩/人，最后点单 21:20）。</li>
+                  <li><strong>明早医美禁酒：</strong>今晚不喝酒，配可乐/雪碧 + 2 楼韩牛大酱汤；<a href="./food.html#food-majang" style="color:var(--terracotta);font-weight:700;">看买肉攻略 →</a> · <a href="./index.html?day=1#majang-shops" style="color:var(--terracotta);font-weight:700;">看 4 家门头实景 →</a>。</li>
                 </ul>
               </div>
               <div class="stop-foot">
-                <span>周六 17:00-05:00 · 마포구 도화길 20-1, 1층</span>
+                <span>1 楼 09:00-21:00 · 2 楼 12:00-22:00 · 满座兜底 여우집 / 人生韩牛</span>
                 <div class="stop-actions">
-                  <button type="button" class="stop-copy-btn" data-focus-d3="d3-kimmakhoe">📍 地图看位置</button>
-                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d3-kimmakhoe">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
-                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EA%B9%80%EB%A7%89%ED%9A%8C+%EB%A7%88%ED%8F%AC%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                  <button type="button" class="stop-copy-btn" data-focus-d3="d3-majang">📍 地图看位置</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d3-majang">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EC%B6%95%EC%82%B0%EB%AC%BC%EC%8B%9C%EC%9E%A5+%EB%B6%81%EB%AC%B8" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- D3 Optional Stop 6b: Lotte Outlets Seoul Station 4F The North Face -->
+          <!-- D3 Optional Stop 6b: Lotte Outlets Seoul Station 4F The North Face / 2F Adidas -->
           <article class="stop-card" id="stop-d3-seoul-outlet">
             <div class="stop-media">
               <picture>
                 <source srcset="./assets/images/d2-musinsa-eql.webp" type="image/webp" />
                 <img src="./assets/images/d2-musinsa-eql.jpg" alt="首尔站乐天奥特莱斯 4 楼北面折扣店羽绒服与冲锋衣陈列插画" width="800" height="450" loading="lazy" />
               </picture>
-              <span class="stop-num-badge">🧥 可选捡漏 · 19:40</span>
+              <span class="stop-num-badge">🧥 可选捡漏 · 19:50</span>
             </div>
             <div class="stop-body">
               <div>
                 <div class="stop-top-meta">
-                  <span class="stop-transfer">🚇 孔德站坐机场铁路 1 站（3 分钟）直达首尔站 1 号口 · 买完坐 2 站（7 分钟）回弘大</span>
-                  <span class="badge best">全首尔北面折上折冠军 · 1/2 周六正常开</span>
+                  <span class="stop-transfer">🚕 可选绕道：吃完韩牛若时间充裕可打车 20 分钟顺逛，买完机场铁路 2 站（7 分钟）回弘大</span>
+                  <span class="badge best">4F 北面 &amp; 2F 阿迪折扣 · 1/2 周六正常开</span>
                 </div>
                 <div class="stop-title-row" style="margin-block-start:0.35rem;">
-                  <h3>首尔站乐天奥莱 4 楼北面（&amp; 隔壁乐天超市）</h3>
+                  <h3>首尔站乐天奥莱（4 楼北面 / 2 楼阿迪 &amp; 乐天超市）</h3>
                   <span class="stop-kr" id="kr-d3-outlet">롯데아울렛 서울역점</span>
                 </div>
                 <ul class="stop-tips">
-                  <li><strong>直奔 4 楼北面（白标 + 户外全）：</strong>常年 6-8 折且常有折上折，商场内直接机器退税；同楼还有 <strong>Snow Peak、Matin Kim 折扣区</strong>。Day 2 圣水没买齐或嫌正价贵来这儿抄底最值（注意 1/1 元旦休馆，<strong>1/2 周六正常营业至 21:00-22:00</strong>）。</li>
-                  <li><strong>顺手买伴手礼不拎一天：</strong>隔壁就是超大<strong>乐天超市（开至 24:00）</strong>，回国零食比便利店便宜；买完厚羽绒服坐 2 站直回弘大民宿，最省力。</li>
+                  <li><strong>直奔 4 楼北面 + 2 楼阿迪：</strong>北面常年 6-8 折且常有折上折，2 楼有阿迪奥莱工厂店，商场内直接机器退税；同楼还有 <strong>Snow Peak、Matin Kim 折扣区</strong>（<strong>1/2 周六正常营业至 21:00-22:00</strong>）。</li>
+                  <li><strong>顺手买伴手礼不拎一天：</strong>隔壁就是超大<strong>乐天超市（开至 24:00）</strong>，回国零食比便利店便宜；若只想逛美妆可直接跳过本站，从往十里坐 2 号线直回弘大。</li>
                 </ul>
               </div>
               <div class="stop-foot">
@@ -2068,12 +2071,12 @@
                 <source srcset="./assets/images/d2-oyn.webp" type="image/webp" />
                 <img src="./assets/images/d2-oyn.jpg" alt="弘大 Town Olive Young 3 层全品类旗舰店插画" width="800" height="450" loading="lazy" />
               </picture>
-              <span class="stop-num-badge">⑦ 20:00 - 21:30</span>
+              <span class="stop-num-badge">⑦ 20:15 - 21:30</span>
             </div>
             <div class="stop-body">
               <div>
                 <div class="stop-top-meta">
-                  <span class="stop-transfer">🚇 孔德 1 站 / 首尔站 2 站回弘大（去奥莱最晚 21:00 撤）→ 步行回民宿</span>
+                  <span class="stop-transfer">🚇 往十里 2 号线直达弘大（25 分钟）/ 首尔站 2 站回弘大（去奥莱最晚 21:00 撤）→ 步行回民宿</span>
                   <span class="badge best">3 层全品类 · 当场退税</span>
                 </div>
                 <div class="stop-title-row" style="margin-block-start:0.35rem;">
