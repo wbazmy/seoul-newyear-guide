@@ -1261,15 +1261,16 @@
       [37.5364, 127.0004],
       HANNAM_SOUTH,
     ];
-    // Evening line: Hannam -> Taxi to Majang-dong North Gate -> Line 2 via Wangsimni -> Hongdae OY -> Walk home
+    // Evening line: Hannam -> Taxi to Seoul Station Outlet -> Taxi to Majang-dong North Gate -> Line 2 via Wangsimni -> Walk home
     const ROUTE_D3_PM_TAXI = [
       HANNAM_SOUTH,
-      [37.5480, 127.0220],
+      [37.5440, 126.9820],
+      SEOUL_OUTLET,
+      [37.5625, 127.0080],
       MAJANG_NORTH_D3,
       [37.56113, 127.03547],
       [37.56514, 127.00790],
       [37.56323, 126.97484],
-      OY_HONGDAE,
       ORIGIN,
     ];
 
@@ -1283,9 +1284,9 @@
       {
         id: 'd3-origin', group: 'all', label: '宿', variant: 'ink',
         coords: ORIGIN,
-        time: '08:30 起床 · 09:30 出门 · 20:20 返回早休',
+        time: '08:30 起床 · 09:30 出门 · 22:30 返回早休',
         title: '延南洞民宿片区（弘大 3 号口）',
-        desc: '09:30 出门先买自然岛盐面包 + Mega 咖啡 -> 10:00 逛弘大 OY 并先放回民宿 -> 11:20 轻装赴汝矣岛；晚间吃完韩牛直接回民宿早休，不喝酒。',
+        desc: '09:30 出门先买自然岛盐面包 + Mega 咖啡 -> 10:00 逛弘大 OY 并先放回民宿 -> 11:20 轻装赴汝矣岛；傍晚顺路逛首尔站奥莱、晚间吃马场洞韩牛后回屋早休，不喝酒。',
       },
       {
         id: 'd3-saltbread', group: 'morning', label: '1', variant: 'amber',
@@ -1332,7 +1333,7 @@
         coords: MILESTONE_HN,
         time: '☕ 15:05 顺路咖啡 · 每日 10:00-21:00',
         title: 'Milestone Coffee 汉南店（마일스톤 커피 한남）',
-        desc: '한남대로27가길 26｜汉江镇 3 号口步行 4-5 分钟、距 Alo 仅 200 米；招牌维也纳奶油拿铁（6,800₩）+ 现做提拉米苏（8,500₩），周末外带最快。',
+        desc: '한남대로27가길 26｜距 Alo 仅 200 米；推荐外带澳白 / 拿铁（5,800₩）或维也纳（6,800₩），周末堂食须门口手写登记，外带最快。',
         img: './assets/images/d3-milestone.webp',
         anchor: 'stop-d3-milestone',
         naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9D%BC%EC%8A%A4%ED%86%A4+%EC%BB%A4%ED%94%BC+%ED%95%9C%EB%82%A8',
@@ -1350,32 +1351,32 @@
       {
         id: 'd3-hannam-south', group: 'hannam', label: '6', variant: 'amber',
         coords: HANNAM_SOUTH,
-        time: '⑥ 16:00 - 17:25 · 汉南洞下坡巷',
+        time: '⑥ 16:00 - 17:30 · 汉南洞下坡巷',
         title: 'MOSAIC (含 depound) · aeae · R&R',
-        desc: '이태원로54길 13（MOSAIC 2F 即 depound 二号店）-> 이태원로42길 54/56（aeae & R&R）；往南再走 3-4 分钟即 depound 汉南展厅（대사관로5길 14）。',
+        desc: '이태원로54길 13（MOSAIC 2F 即 depound 二号店）-> 이태원로42길 54/56（aeae & R&R）；17:30 路口打车 15 分钟赴首尔站乐天奥莱。',
         img: './assets/images/d3-hannam-south.webp',
         anchor: 'stop-d3-hannam-south',
         naver: 'https://map.naver.com/p/search/%EC%97%90%EC%9D%B4%EC%9D%B4%EC%97%90%EC%9D%B4%EC%9D%B4+%ED%95%9C%EB%82%A8',
       },
       {
-        id: 'd3-majang', group: 'evening', label: '7', variant: 'rose',
-        coords: MAJANG_NORTH_D3,
-        time: '⑦ 17:50 - 19:45 · Day 3 晚饭',
-        title: '马场洞北门 1++ 韩牛 + 2 楼 Wine & 牛',
-        desc: '마장축산물시장 북문｜汉南洞打车 15-20 分钟直达，周六全开；北门石信/肉朋友/世华买 1++ 现切上 2 楼 와&우 炭烤，明早医美不喝酒，吃完早休。',
-        img: './assets/images/d1-majang-northgate.webp',
-        anchor: 'stop-d3-majang',
-        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EC%B6%95%EC%82%B0%EB%AC%BC%EC%8B%9C%EC%9E%A5+%EB%B6%81%EB%AC%B8',
-      },
-      {
-        id: 'd3-seoul-outlet', group: 'evening', label: '🧥', variant: 'terra',
+        id: 'd3-seoul-outlet', group: 'evening', label: '7', variant: 'terra',
         coords: SEOUL_OUTLET,
-        time: '🧥 可选捡漏 · 19:50 - 20:50',
+        time: '⑦ 17:45 - 19:30 · 首尔站乐天奥莱',
         title: '首尔站乐天奥莱（4F 北面 / 2F 阿迪）',
-        desc: '한강대로 405｜吃完韩牛若精力充裕可打车 20 分钟顺逛，4F 北面与 2F 阿迪工厂店折扣好、商场内退税，隔壁乐天超市顺买伴手礼，坐 2 站回弘大。',
+        desc: '한강대로 405（周六 10:30-21:00）｜汉南洞打车 15 分钟直达，主逛 4F 北面与 2F 阿迪折扣、馆内退税；19:30-19:35 出发打车赴马场洞北门。',
         img: './assets/images/d2-musinsa-eql.webp',
         anchor: 'stop-d3-seoul-outlet',
         naver: 'https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%95%84%EC%9A%B8%EB%A0%9B+%EC%84%9C%EC%9A%B8%EC%97%AD%EC%A0%90',
+      },
+      {
+        id: 'd3-majang', group: 'evening', label: '8', variant: 'rose',
+        coords: MAJANG_NORTH_D3,
+        time: '⑧ 19:55 - 21:45 · Day 3 晚饭',
+        title: '马场洞北门 1++ 韩牛 + 2 楼 Wine & 牛',
+        desc: '마장축산물시장 북문｜奥莱打车 20-25 分钟直达，错开周六晚高峰；首选石信（21:00 关）或世华（22:00 关）买 1++ 上 2 楼 와&우 炭烤（21:20 截单），禁酒早休。',
+        img: './assets/images/d1-majang-northgate.webp',
+        anchor: 'stop-d3-majang',
+        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EC%B6%95%EC%82%B0%EB%AC%BC%EC%8B%9C%EC%9E%A5+%EB%B6%81%EB%AC%B8',
       },
     ];
 
