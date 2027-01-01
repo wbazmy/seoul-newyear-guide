@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'seoul-guide-v3';
+const CACHE_VERSION = 'seoul-guide-v4';
 
 // Pre-cache all 12 HTML pages and core static assets (~550 KB total) so
 // every itinerary page opens instantly even without network access.
@@ -19,7 +19,7 @@ const CORE_ASSETS = [
   './manifest.webmanifest',
   './assets/style.css?v=20',
   './assets/app.js?v=15',
-  './assets/maps.js?v=52',
+  './assets/maps.js?v=53',
   './assets/vendor/leaflet.css',
   './assets/vendor/leaflet.js',
   './assets/favicon.svg',
