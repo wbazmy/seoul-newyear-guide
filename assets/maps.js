@@ -1261,12 +1261,14 @@
       [37.5364, 127.0004],
       HANNAM_SOUTH,
     ];
-    // Evening line: Hannam -> Taxi to Seoul Station Outlet -> Taxi to Majang-dong North Gate -> Line 2 via Wangsimni -> Walk home
+    const MYEONGDONG_FLAGS = [37.5629, 126.9838];
+    // Evening line: Hannam -> Taxi to Seoul Station Outlet -> Myeongdong Flagships -> Majang-dong North Gate -> Line 2 via Wangsimni -> Walk home
     const ROUTE_D3_PM_TAXI = [
       HANNAM_SOUTH,
       [37.5440, 126.9820],
       SEOUL_OUTLET,
-      [37.5625, 127.0080],
+      MYEONGDONG_FLAGS,
+      [37.5625, 127.0150],
       MAJANG_NORTH_D3,
       [37.56113, 127.03547],
       [37.56514, 127.00790],
@@ -1321,9 +1323,9 @@
       {
         id: 'd3-hyundai', group: 'morning', label: '4', variant: 'cobalt',
         coords: THE_HYUNDAI,
-        time: '④ 13:05 - 14:45 · 现代百货逛买',
-        title: '现代百货 The Hyundai Seoul（더현대 서울）',
-        desc: '여의대로 108｜6 楼领 H.Point Global 5% 券并俯拍 5 楼中庭 -> B2（LOW CLASSIC Lc/Matin Kim/Rockfish/ARKET/depound）-> 2 楼 Alo -> 3 楼 RL。',
+        time: '④ 13:05 - 14:55 · 现代百货逛买',
+        title: '现代百货 The Hyundai Seoul（含 1F GM & B2 Matin Kim）',
+        desc: '여의대로 108｜6 楼领 H.Point Global 5% 券俯拍中庭 -> 1 楼逛 Gentle Monster（GM）-> B2（Matin Kim/LOW CLASSIC Lc/Rockfish/ARKET/depound）-> 2-3 楼 Alo & RL。',
         img: './assets/images/d3-hyundai-mall.webp',
         anchor: 'stop-d3-hyundai-mall',
         naver: 'https://map.naver.com/p/search/%EB%8D%94%ED%98%84%EB%8C%80+%EC%84%9C%EC%9A%B8',
@@ -1351,9 +1353,9 @@
       {
         id: 'd3-hannam-south', group: 'hannam', label: '6', variant: 'amber',
         coords: HANNAM_SOUTH,
-        time: '⑥ 16:00 - 17:30 · 汉南洞下坡巷',
+        time: '⑥ 16:00 - 17:15 · 汉南洞下坡巷',
         title: 'MOSAIC (含 depound) · aeae · R&R',
-        desc: '이태원로54길 13（MOSAIC 2F 即 depound 二号店）-> 이태원로42길 54/56（aeae & R&R）；17:30 路口打车 15 分钟赴首尔站乐天奥莱。',
+        desc: '이태원로54길 13（MOSAIC 2F 即 depound 二号店）-> 이태원로42길 54/56（aeae & R&R）；17:15 路口打车 15 分钟赴首尔站乐天奥莱。',
         img: './assets/images/d3-hannam-south.webp',
         anchor: 'stop-d3-hannam-south',
         naver: 'https://map.naver.com/p/search/%EC%97%90%EC%9D%B4%EC%9D%B4%EC%97%90%EC%9D%B4%EC%9D%B4+%ED%95%9C%EB%82%A8',
@@ -1361,19 +1363,29 @@
       {
         id: 'd3-seoul-outlet', group: 'evening', label: '7', variant: 'terra',
         coords: SEOUL_OUTLET,
-        time: '⑦ 17:45 - 19:30 · 首尔站乐天奥莱',
+        time: '⑦ 17:30 - 18:45 · 首尔站乐天奥莱',
         title: '首尔站乐天奥莱（4F 北面 / 2F 阿迪）',
-        desc: '한강대로 405（周六 10:30-21:00）｜汉南洞打车 15 分钟直达，主逛 4F 北面与 2F 阿迪折扣、馆内退税；19:30-19:35 出发打车赴马场洞北门。',
+        desc: '한강대로 405（周六 10:30-21:00）｜主逛 4F 北面与 2F 阿迪折扣、馆内退税；18:45 坐 4 号线 2 站到明洞站 6 号口（或打车 5 分钟）。',
         img: './assets/images/d2-musinsa-eql.webp',
         anchor: 'stop-d3-seoul-outlet',
         naver: 'https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%95%84%EC%9A%B8%EB%A0%9B+%EC%84%9C%EC%9A%B8%EC%97%AD%EC%A0%90',
       },
       {
-        id: 'd3-majang', group: 'evening', label: '8', variant: 'rose',
+        id: 'd3-myeongdong-flagships', group: 'evening', label: '8', variant: 'amber',
+        coords: MYEONGDONG_FLAGS,
+        time: '⑧ 19:00 - 19:35 · 明洞双旗舰',
+        title: 'Verish 明洞店 & Matin Kim 3 层旗舰店',
+        desc: '명동4길 35（Verish 开至 22:00）& 명동8길 15（Matin Kim 3 层独栋，两店相距 200 米走 3 分钟）；19:35 打车 15-20 分钟赴马场洞北门。',
+        img: './assets/images/d2-verish.webp',
+        anchor: 'stop-d3-myeongdong-flagships',
+        naver: 'https://map.naver.com/p/search/%EB%B2%A0%EB%A6%AC%EC%8B%9C+%EB%AA%85%EB%8F%99',
+      },
+      {
+        id: 'd3-majang', group: 'evening', label: '9', variant: 'rose',
         coords: MAJANG_NORTH_D3,
-        time: '⑧ 19:55 - 21:45 · Day 3 晚饭',
+        time: '⑨ 20:05 - 21:45 · Day 3 晚饭',
         title: '马场洞北门 1++ 韩牛 + 2 楼 Wine & 牛',
-        desc: '마장축산물시장 북문｜奥莱打车 20-25 分钟直达，错开周六晚高峰；首选石信（21:00 关）或世华（22:00 关）买 1++ 上 2 楼 와&우 炭烤（21:20 截单），禁酒早休。',
+        desc: '마장축산물시장 북문｜明洞打车 15-20 分钟直达，错开周六晚高峰；首选石信（21:00 关）或世华（22:00 关）买 1++ 上 2 楼 와&우 炭烤（21:20 截单），禁酒早休。',
         img: './assets/images/d1-majang-northgate.webp',
         anchor: 'stop-d3-majang',
         naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EC%B6%95%EC%82%B0%EB%AC%BC%EC%8B%9C%EC%9E%A5+%EB%B6%81%EB%AC%B8',
@@ -1402,7 +1414,7 @@
       d3MarkerById.set(stop.id, { marker: m, stop });
     });
 
-    const fullD3Bounds = L.latLngBounds([ORIGIN, NEUNGDONG_YD, MILESTONE_HN, HANNAM_NORTH, HANNAM_SOUTH, MAJANG_NORTH_D3, SEOUL_OUTLET]);
+    const fullD3Bounds = L.latLngBounds([ORIGIN, NEUNGDONG_YD, MILESTONE_HN, HANNAM_NORTH, HANNAM_SOUTH, MAJANG_NORTH_D3, SEOUL_OUTLET, MYEONGDONG_FLAGS]);
     map.fitBounds(fullD3Bounds, { padding: [26, 26] });
 
     const d3Pills = Array.from(d3CityContainer.querySelectorAll('.map-pill[data-d3filter]'));
